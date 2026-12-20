@@ -26,7 +26,7 @@
 .kl-landing h2,
 .kl-landing h3,
 .kl-landing h4 {
-  color: #0B1B2E;
+  /* a cor vem das classes de cada título (ex.: text-white em cards escuros) */
   letter-spacing: -0.025em;
   line-height: 1.1;
   font-weight: 800;
