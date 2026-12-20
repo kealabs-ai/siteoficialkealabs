@@ -40,6 +40,8 @@ export default function AnnouncementBar() {
       {announce.antes}
       <a
         href={announce.linkHref}
+        target="_blank"
+        rel="noopener noreferrer"
         data-track={announce.linkTrack}
         onClick={() => trackCta(announce.linkTrack)}
         className="font-bold text-white underline underline-offset-[3px]"

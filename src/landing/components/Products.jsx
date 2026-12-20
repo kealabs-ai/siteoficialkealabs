@@ -83,7 +83,7 @@ export default function Products() {
                 <h3 className="mb-2.5 mt-[18px] text-[32px] font-extrabold leading-[1.1] tracking-[-0.025em] text-kl-ink">{c.titulo}</h3>
                 <p>{c.desc}</p>
                 <LinkAcao
-                  href={buildWhatsAppUrl(c.mensagem)}
+                  href={c.site ?? buildWhatsAppUrl(c.mensagem)}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track={`produto_${c.titulo}`}

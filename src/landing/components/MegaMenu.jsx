@@ -72,6 +72,7 @@ export default function MegaMenu({ id, rotulo, aberto, onAbrir, onFechar, largur
 
 // Item de um menu suspenso
 export function MegaItem({ href, tab, icone, tom, titulo, desc }) {
+  const externo = /^https?:\/\//.test(href || '');
   const cores = {
     blue: 'bg-kl-blue-l text-kl-blue',
     violet: 'bg-kl-violet-l text-kl-violet',
@@ -83,6 +84,8 @@ export function MegaItem({ href, tab, icone, tom, titulo, desc }) {
   return (
     <a
       href={href}
+      target={externo ? '_blank' : undefined}
+      rel={externo ? 'noopener noreferrer' : undefined}
       data-tab={tab}
       className="flex gap-3.5 rounded-xl p-3 transition-colors hover:bg-kl-bg2 focus-visible:bg-kl-bg2"
     >

@@ -85,7 +85,13 @@ export default function MobileDrawer({ aberto, onFechar }) {
             <Icone nome="plus" className="h-[18px] w-[18px] transition-transform group-open:rotate-45" />
           </summary>
           {nav.produtos.itens.map((p) => (
-            <a key={p.titulo} href="#produtos" className={LINK}>
+            <a
+              key={p.titulo}
+              href={p.href}
+              target={/^https?:\/\//.test(p.href) ? '_blank' : undefined}
+              rel={/^https?:\/\//.test(p.href) ? 'noopener noreferrer' : undefined}
+              className={LINK}
+            >
               <Icone nome={p.icone} className="h-[18px] w-[18px]" />
               {p.titulo}
             </a>

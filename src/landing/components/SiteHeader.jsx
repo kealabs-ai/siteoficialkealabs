@@ -89,7 +89,7 @@ export default function SiteHeader({ rolou, ativa, menuAberto, onAbrirMenu }) {
               largura="one"
             >
               {nav.produtos.itens.map((p) => (
-                <MegaItem key={p.titulo} href="#produtos" icone={p.icone} tom={p.tom} titulo={p.titulo} desc={p.desc} />
+                <MegaItem key={p.titulo} href={p.href}icone={p.icone} tom={p.tom} titulo={p.titulo} desc={p.desc} />
               ))}
             </MegaMenu>
 

@@ -19,7 +19,7 @@ export const announce = {
   pill: 'NOVO',
   antes: 'Conheça o ',
   link: 'KeaLex',
-  linkHref: '#produtos',
+  linkHref: 'https://kealex.com.br/',
   linkTrack: 'announce_kealex',
   depois: ', escritório virtual inteligente para advocacia com IA integrada',
   fechar: 'Fechar aviso',
@@ -50,9 +50,9 @@ export const nav = {
   produtos: {
     rotulo: 'Produtos',
     itens: [
-      { titulo: 'Consultoria Online', desc: 'Venda consultorias online com checkout integrado.', icone: 'target', tom: 'green' },
-      { titulo: 'Matheus Personal', desc: 'Case: consultoria esportiva com gestão de alunos e pagamentos.', icone: 'dumbbell', tom: 'orange' },
-      { titulo: 'KeaLex', desc: 'Case: escritório virtual para advocacia com IA.', icone: 'scale', tom: 'blue' },
+      { titulo: 'Consultoria Online', desc: 'Venda consultorias online com checkout integrado.', icone: 'target', tom: 'green', href: '#produtos' },
+      { titulo: 'Matheus Personal', desc: 'Case: consultoria esportiva com gestão de alunos e pagamentos.', icone: 'dumbbell', tom: 'orange', href: 'https://matheuspersonal.com.br/' },
+      { titulo: 'KeaLex', desc: 'Case: escritório virtual para advocacia com IA.', icone: 'scale', tom: 'blue', href: 'https://kealex.com.br/' },
     ],
   },
   links: [
@@ -274,7 +274,8 @@ export const produtosSecao = {
       tom: 'orange',
       titulo: 'Matheus Personal',
       desc: 'Plataforma de consultoria esportiva online com gestão de alunos e pagamentos integrados.',
-      link: 'Quero algo assim',
+      link: 'Conhecer o Matheus Personal',
+      site: 'https://matheuspersonal.com.br/',
       mensagem: 'Olá! Vi o case Matheus Personal e quero uma plataforma parecida.',
     },
     {
@@ -284,6 +285,7 @@ export const produtosSecao = {
       titulo: 'KeaLex',
       desc: 'Escritório virtual inteligente para advocacia moderna com IA integrada.',
       link: 'Conhecer o KeaLex',
+      site: 'https://kealex.com.br/',
       mensagem: 'Olá! Quero saber mais sobre o KeaLex, o escritório virtual para advocacia.',
     },
   ],
@@ -395,8 +397,8 @@ export const footer = {
       titulo: 'Produtos',
       links: [
         { rotulo: 'Consultoria Online', href: '#produtos' },
-        { rotulo: 'Matheus Personal', href: '#produtos' },
-        { rotulo: 'KeaLex', href: '#produtos' },
+        { rotulo: 'Matheus Personal', href: 'https://matheuspersonal.com.br/', externo: true },
+        { rotulo: 'KeaLex', href: 'https://kealex.com.br/', externo: true },
       ],
     },
     {
