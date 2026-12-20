@@ -14,7 +14,8 @@
 #root {
   width: 100%;
   min-height: 100vh;
-  overflow: auto;
+  /* visible (e não auto): um ancestral com overflow quebra position: sticky do header da landing */
+  overflow: visible;
 }
 
 .App {
@@ -25,6 +26,7 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Âncoras com destaque */
@@ -56,6 +58,7 @@ body {
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {

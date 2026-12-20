@@ -5,7 +5,13 @@
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule . /index.html [L]
+  # Fallback da SPA: o shell fica em app-shell.html, pois index.html já é a home pré-renderizada
+  RewriteRule . /app-shell.html [L]
+</IfModule>
+
+# Login e área do cliente não devem ser indexados
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow" "expr=%{REQUEST_URI} =~ m#^/login#"
 </IfModule>
 
 # Compressão GZIP

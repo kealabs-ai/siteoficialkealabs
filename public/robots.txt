@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /home
+Disallow: /dashboard
+Disallow: /usuarios
+Disallow: /relatorios
+Disallow: /configuracoes
+Disallow: /orcamentos
+Disallow: /app/
+
+Sitemap: https://www.kealabs.com.br/sitemap.xml

@@ -11,7 +11,13 @@
   RewriteRule ^owner/?$ owner/build/index.html [L]
   
   # Rotear para index.html para SPA (exceto /owner)
-  RewriteRule ^(?!owner/).*$ index.html [L]
+  # Fallback da SPA: o shell fica em app-shell.html (index.html é a home pré-renderizada)
+  RewriteRule ^(?!owner/).*$ app-shell.html [L]
+</IfModule>
+
+# Login e área do cliente não devem ser indexados
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow" "expr=%{REQUEST_URI} =~ m#^/login#"
 </IfModule>
 
 # Compressão Gzip

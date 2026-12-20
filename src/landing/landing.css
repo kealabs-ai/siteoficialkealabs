@@ -1,0 +1,187 @@
+/* Landing page (redesign). Tudo escopado em .kl-landing.
+   O restante do estilo usa classes do Tailwind; aqui ficam animações e pseudo-elementos. */
+
+/* Os estilos globais de seção/âncora do site antigo não se aplicam à landing:
+   o deslocamento das âncoras é calculado em src/landing/lib/scroll.js */
+.kl-landing section[id]::before {
+  content: none !important;
+}
+.kl-landing section[id] {
+  scroll-margin-top: 0;
+}
+
+/* Foco visível em tudo que é clicável */
+.kl-landing :focus-visible {
+  outline: 3px solid #2459E0;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.kl-landing h2:focus,
+.kl-landing h3:focus {
+  outline: none;
+}
+
+/* Títulos: o estilo global do site antigo define tamanhos fixos; a landing usa classes próprias */
+.kl-landing h1,
+.kl-landing h2,
+.kl-landing h3,
+.kl-landing h4 {
+  color: #0B1B2E;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  font-weight: 800;
+}
+.kl-landing p {
+  color: inherit;
+}
+
+/* Texto com degradê */
+.kl-grad {
+  background: linear-gradient(90deg, #0E9F73 0%, #0B8FA0 45%, #2459E0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fundo do hero (brilhos radiais) */
+.kl-hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: -200px 0 auto;
+  height: 700px;
+  background:
+    radial-gradient(600px 300px at 20% 30%, rgba(18, 184, 134, 0.14), transparent 70%),
+    radial-gradient(600px 320px at 85% 10%, rgba(47, 107, 255, 0.12), transparent 70%),
+    radial-gradient(400px 260px at 60% 60%, rgba(255, 122, 26, 0.08), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Revelação ao rolar: só atua quando o JS marcou .kl-js (sem JS, todo o conteúdo fica visível) */
+.kl-js .kl-rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.kl-js .kl-rv.kl-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Agente Kea: cursor piscando durante a digitação */
+.kl-caret::after {
+  content: "▍";
+  color: #0E9F73;
+  animation: kl-blink 1s steps(1) infinite;
+}
+@keyframes kl-blink {
+  50% { opacity: 0; }
+}
+
+/* Gráfico de barras que cresce ao carregar */
+.kl-bar {
+  transform-origin: bottom;
+  animation: kl-grow 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes kl-grow {
+  from { transform: scaleY(0); }
+}
+
+/* Faixa de palavras rolando (pausa no hover) */
+.kl-marq-in {
+  animation: kl-marq 34s linear infinite;
+}
+.kl-marq:hover .kl-marq-in {
+  animation-play-state: paused;
+}
+@keyframes kl-marq {
+  to { transform: translateX(-50%); }
+}
+.kl-marq span::after {
+  content: "✦";
+  color: #12B886;
+  font-size: 12px;
+}
+
+/* Barra de progresso da aba ativa (troca automática) */
+.kl-fill {
+  animation: kl-fill 8s linear forwards;
+}
+@keyframes kl-fill {
+  to { width: 100%; }
+}
+
+/* Troca de painel de serviço */
+.kl-panel-in {
+  animation: kl-fi 0.45s ease;
+}
+@keyframes kl-fi {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* Gráfico de rosca */
+.kl-donut {
+  background: conic-gradient(#12B886 0 62%, #2459E0 62% 84%, #FF7A1A 84% 100%);
+}
+.kl-donut::after {
+  content: "";
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Card de produto em destaque: brilho no canto */
+.kl-prod-glow::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(18, 184, 134, 0.5), transparent 65%);
+  right: -140px;
+  bottom: -160px;
+  pointer-events: none;
+}
+
+/* Bloco de contato em destaque */
+.kl-cta-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(500px 300px at 90% 0%, rgba(18, 184, 134, 0.3), transparent 70%),
+    radial-gradient(400px 260px at 0% 100%, rgba(47, 107, 255, 0.25), transparent 70%);
+  pointer-events: none;
+}
+
+/* Header inteligente (mobile): esconde ao rolar para baixo; a SectionNav sobe */
+@media (max-width: 1024px) {
+  .kl-hd-hide .kl-header {
+    transform: translateY(-100%);
+  }
+  .kl-hd-hide .kl-subnav {
+    top: 0;
+  }
+}
+
+/* Reduzir movimento: desliga animações e transições */
+@media (prefers-reduced-motion: reduce) {
+  .kl-landing *,
+  .kl-landing *::before,
+  .kl-landing *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .kl-js .kl-rv {
+    opacity: 1;
+    transform: none;
+  }
+  .kl-marq-in {
+    animation: none !important;
+  }
+  .kl-landing {
+    scroll-behavior: auto;
+  }
+}

@@ -102,9 +102,10 @@ app.get('/owner/*', (req, res) => {
   res.sendFile(path.join(__dirname, 'owner', 'build', 'index.html'));
 });
 
-// Rota catch-all para SPA (React Router) do site principal
+// Rota catch-all para SPA (React Router) do site principal.
+// Usa app-shell.html, pois index.html é a home pré-renderizada (ver scripts/prerender.mjs).
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'build', 'index.html'));
+  res.sendFile(path.join(__dirname, 'build', 'app-shell.html'));
 });
 
 app.listen(PORT, () => {
