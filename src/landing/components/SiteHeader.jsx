@@ -42,9 +42,9 @@ export default function SiteHeader({ rolou, ativa, menuAberto, onAbrirMenu }) {
     >
       <div className="mx-auto w-full max-w-[1200px] px-6">
         <nav aria-label={nav.principal} className="flex h-[72px] items-center gap-10 max-[1024px]:justify-between">
-          <Link to="/" aria-label="Kealabs, voltar ao início" className="rounded-lg">
+          <a href="#home" aria-label="Kealabs, voltar ao início" className="rounded-lg">
             <Logo />
-          </Link>
+          </a>
 
           <ul className="flex flex-1 list-none gap-1 max-[1024px]:hidden">
             <MegaMenu

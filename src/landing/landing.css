@@ -57,6 +57,82 @@
   pointer-events: none;
 }
 
+/* Fundo de IA do hero: grade fina, manchas suaves, rede de nós com fluxo e um feixe de varredura */
+.kl-ai-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.kl-ai-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(11, 27, 46, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 27, 46, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+}
+.kl-ai-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: kl-drift 18s ease-in-out infinite alternate;
+}
+.kl-ai-blob-1 { width: 460px; height: 380px; left: -6%; top: 8%; background: rgba(18, 184, 134, 0.22); }
+.kl-ai-blob-2 { width: 520px; height: 420px; right: -8%; top: -6%; background: rgba(47, 107, 255, 0.2); animation-delay: -6s; }
+.kl-ai-blob-3 { width: 380px; height: 300px; left: 38%; bottom: -10%; background: rgba(139, 92, 246, 0.14); animation-delay: -11s; }
+@keyframes kl-drift {
+  to { transform: translate3d(40px, -30px, 0) scale(1.08); }
+}
+.kl-ai-net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+          mask-image: linear-gradient(#000 55%, transparent);
+}
+.kl-ai-edge {
+  stroke: url(#kl-ai-g);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 10;
+  opacity: 0.45;
+  animation: kl-flow 7s linear infinite;
+}
+@keyframes kl-flow {
+  to { stroke-dashoffset: -160; }
+}
+.kl-ai-node {
+  fill: #fff;
+  stroke: #12B886;
+  stroke-width: 2;
+  animation: kl-pulse 3.2s ease-in-out infinite;
+}
+.kl-ai-node-b { stroke: #2459E0; }
+@keyframes kl-pulse {
+  50% { opacity: 0.35; }
+}
+.kl-ai-scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 32%;
+  left: -40%;
+  background: linear-gradient(90deg, transparent, rgba(46, 89, 224, 0.07), rgba(18, 184, 134, 0.06), transparent);
+  animation: kl-scan 11s ease-in-out infinite;
+}
+@keyframes kl-scan {
+  to { transform: translateX(260%); }
+}
+@media (max-width: 640px) {
+  .kl-ai-net { opacity: 0.5; }
+}
+
 /* Revelação ao rolar: só atua quando o JS marcou .kl-js (sem JS, todo o conteúdo fica visível) */
 .kl-js .kl-rv {
   opacity: 0;
